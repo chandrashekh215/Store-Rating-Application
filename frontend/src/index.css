@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  background-color: #F7F4EE;
+  color: #18181B;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F4EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CFC5;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B5AEA3;
+}
+
+/* Custom focus ring for inputs */
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #1E3B2B;
+  outline-offset: -1px;
+}

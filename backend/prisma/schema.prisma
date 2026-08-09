@@ -1,0 +1,62 @@
+// Prisma schema for Store Rating Application
+// Compatible with SQLite and PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String   // Enforced 20-60 chars in application layer
+  email         String   @unique
+  password_hash String
+  address       String   // Enforced max 400 chars in application layer
+  role          String   @default("normal_user") // 'admin', 'normal_user', 'store_owner'
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  // Relationships
+  store   Store?   @relation("StoreOwner")
+  ratings Rating[]
+
+  @@index([email])
+}
+
+model Store {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String
+  address    String   // Enforced max 400 chars in application layer
+  owner_id   Int?     @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  // Relationships
+  owner   User?    @relation("StoreOwner", fields: [owner_id], references: [id], onDelete: SetNull)
+  ratings Rating[]
+
+  @@index([name])
+  @@index([email])
+}
+
+model Rating {
+  id           Int      @id @default(autoincrement())
+  user_id      Int
+  store_id     Int
+  rating_value Int      // Enforced 1-5 in application layer & check constraint logic
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  // Relationships
+  user  User  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  store Store @relation(fields: [store_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, store_id])
+  @@index([store_id])
+  @@index([user_id])
+}
