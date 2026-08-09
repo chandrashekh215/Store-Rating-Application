@@ -1,6 +1,12 @@
 # Full-Stack Store Rating Web Application
 
 A full-stack Store Rating Web Application featuring role-based access control (System Administrator, Normal User, Store Owner), a unified JWT login system, PostgreSQL-ready Prisma ORM backend architecture (Express.js), and a modern React + Vite + Tailwind CSS frontend interface.
+<img width="2879" height="1449" alt="Screenshot 2026-08-09 132606" src="https://github.com/user-attachments/assets/6b72319a-7485-4832-a245-3fc468bab187" />
+<img width="2877" height="1446" alt="Screenshot 2026-08-09 132626" src="https://github.com/user-attachments/assets/7eda097b-2fd8-4365-b24c-1f29fab9e003" />
+<img width="2879" height="1450" alt="Screenshot 2026-08-09 132644" src="https://github.com/user-attachments/assets/5d335d76-5132-44a6-b1b2-240d320a10bf" />
+<img width="2877" height="1446" alt="Screenshot 2026-08-09 132716" src="https://github.com/user-attachments/assets/eff6433d-55b1-41e2-9c34-71e8073dead3" />
+<img width="2746" height="1442" alt="Screenshot 2026-08-09 132731" src="https://github.com/user-attachments/assets/61bb7388-99ac-4bab-9ced-1d9fd6670070" />
+
 
 ---
 
