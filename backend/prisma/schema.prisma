@@ -1,12 +1,12 @@
 // Prisma schema for Store Rating Application
-// Compatible with SQLite and PostgreSQL
+// Configured for PostgreSQL (Neon / Supabase / Render)
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
